@@ -1,0 +1,17 @@
+{
+  "name": "서울 통합 생활정보",
+  "short_name": "서울 통합생활",
+  "description": "종로·중구·용산·마포·강남·송파·강동 등 서울 25개 자치구 생활정보를 한 곳에서.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f2",
+  "theme_color": "#1f6b52",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

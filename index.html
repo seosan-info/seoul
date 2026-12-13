@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울 통합생활정보 — 종로·중구·마포·강남·송파·강동 서울 25개 자치구 시내버스·야간병원·아이랑 갈만한곳·축제·할인</title>
+<meta name="description" content="서울 통합생활정보. 종로·중구·용산·성동·광진·동대문·중랑·성북·강북·도봉·노원·은평·서대문·마포·양천·강서·구로·금천·영등포·동작·관악·서초·강남·송파·강동 25개 자치구의 시내버스·지하철 시간표, 주말·야간 문 여는 병원·약국·소아과, 아이랑 갈 만한 곳·키즈카페, 축제·공연, 대형마트 휴무일·동네 할인 정보를 한 곳에서 골라 보세요.">
+<meta name="keywords" content="서울 통합생활정보, 서울 25개 자치구, 서울 자치구 생활정보, 서울 시내버스 시간표, 서울 지하철, 서울 야간병원, 서울 소아과, 서울 아이랑 갈만한곳, 서울 키즈카페, 서울 축제, 서울 공연, 서울 마트 휴무일, 서울 동네 할인, 강남구, 서초구, 송파구, 강동구">
+<meta name="theme-color" content="#1f6b52">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서울 통합생활정보 — 종로·중구·마포·강남·송파·강동 서울 25개 자치구 시내버스·야간병원·아이랑 갈만한곳">
+<meta property="og:description" content="종로·중구·용산·성동·광진·동대문·중랑·성북·강북·도봉·노원·은평·서대문·마포·양천·강서·구로·금천·영등포·동작·관악·서초·강남·송파·강동 25개 자치구의 시내버스·지하철 시간표, 야간·휴일 병원·약국·소아과, 아이랑 갈 만한 곳, 축제·공연, 마트 휴무일·할인을 자치구별로 모았습니다.">
+<meta property="og:url" content="https://seosan-info.github.io/seoul/">
+<meta property="og:site_name" content="서울 통합생활정보">
+<meta property="og:image" content="https://seosan-info.github.io/seoul/og.jpg">
+<meta property="og:image:secure_url" content="https://seosan-info.github.io/seoul/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="한강과 서울 도심 스카이라인, 고궁 지붕과 가족이 산책하는 저녁 풍경 그림 — 서울 통합생활정보">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://seosan-info.github.io/seoul/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서울 통합생활정보 — 서울 25개 자치구 시내버스·야간병원·아이랑 갈만한곳">
+<meta name="twitter:description" content="종로부터 강동까지 서울 25개 자치구의 시내버스·지하철 시간표, 야간·휴일 병원·약국·소아과, 아이랑 갈 만한 곳, 축제·공연, 마트 휴무일·할인을 자치구별로 모았습니다.">
+<meta name="twitter:image" content="https://seosan-info.github.io/seoul/og.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="서울 통합생활">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b52'/%3E%3Cpath d='M32 14c-8 0-13 5.5-13 12.5C19 37 32 50 32 50s13-13 13-23.5C45 19.5 40 14 32 14Z' fill='%23fff' opacity='.92'/%3E%3Ccircle cx='32' cy='26' r='4.4' fill='%231f6b52'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#16211c; --ink2:#3d4a44; --muted:#79847e; --muted2:#9aa49e;
+  --paper:#fff; --bg:#f5f6f2; --line:#e3e7e1; --line2:#edf0ea;
+  --green:#1f6b52; --green-d:#155141; --green-s:#e8f2ec; --green-l:#c6ded2;
+  --gold:#a97512; --gold-s:#fbf2dd;
+  --sh1:0 1px 2px rgba(22,33,28,.05), 0 2px 8px rgba(22,33,28,.04);
+  --sh2:0 2px 6px rgba(22,33,28,.06), 0 14px 30px rgba(22,33,28,.08);
+  --sh3:0 20px 44px rgba(22,33,28,.13);
+  --maxw:1080px;
+  /* 자치구 버튼 높이 — 글자에 딱 맞는 아담한 버튼 (모바일 54~56px, 태블릿·PC 60~70px) */
+  --row-h:clamp(54px,7.0vh,56px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.55;
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px; letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
+a{color:inherit}
+img{max-width:100%}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 맨 위 띠배너 → 실시간핫딜 (형제 허브와 같은 모양) ───────────────── */
+.dealdock{position:sticky;top:0;left:auto;right:auto;z-index:60;display:block;text-decoration:none;color:#fff;overflow:hidden;
+  background:linear-gradient(92deg,#e11d1d 0%,#f4511e 46%,#ff9500 100%);
+  box-shadow:0 3px 14px rgba(120,16,0,.34)}
+.dealdock::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.32),rgba(255,255,255,0));
+  transform:translateX(-120%);animation:dtSheen 5.6s linear infinite}
+@keyframes dtSheen{0%{transform:translateX(-120%)}60%,100%{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.dealdock::after{display:none}}
+.dealdock .dl-in{position:relative;z-index:1;min-height:41px;padding:5px 12px;display:flex;
+  align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap}
+.dealdock .dl-in>b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  min-width:0;max-width:none;white-space:nowrap;overflow:visible;text-overflow:clip;
+  font-size:13px;line-height:1.1;letter-spacing:-.035em;text-shadow:0 1px 4px rgba(110,12,0,.45)}
+.dealdock .dt-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.dealdock .db-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;margin-left:0;
+  padding:4px 10px;border-radius:999px;background:#fff;color:#d21f0d;font-size:11.5px;font-weight:900;
+  letter-spacing:-.03em;line-height:1.1;white-space:nowrap;text-shadow:none;
+  box-shadow:0 2px 8px rgba(90,10,0,.32)}
+.dealdock .db-cta svg{width:10px;height:10px}
+.dealdock:focus-visible{outline:3px solid #ffe08a;outline-offset:-3px}
+@media(max-width:400px){
+  .dealdock .dl-in{padding:5px 10px;min-height:41px;gap:6px}
+  .dealdock .dl-in>b{font-size:12.2px;gap:5px}
+  .dealdock .db-cta{font-size:10.6px;padding:3px 8px}
+}
+@media(min-width:861px){
+  .dealdock .dl-in{min-height:40px;padding:5px 16px}
+  .dealdock .dl-in>b{font-size:13.6px}
+  .dealdock .db-cta{font-size:12px;padding:4px 11px}
+}
+
+/* ── 히어로 (브레드크럼 + 제목 + 홈 화면 추가 + 한 줄 안내) ───────────── */
+.hero{position:relative;background:#10271f;color:#fff;overflow:hidden}
+.hero-visual{position:absolute;inset:0;z-index:0}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.hero-scrim{position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(11,29,23,0) 0%,rgba(11,29,23,0) 55%,rgba(11,29,23,.34) 100%),
+    linear-gradient(97deg,rgba(12,31,24,.80) 0%,rgba(12,31,24,.56) 32%,rgba(12,31,24,.18) 58%,rgba(12,31,24,0) 76%);
+}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:center;padding-top:14px;padding-bottom:16px}
+.hero-card{width:100%;max-width:840px}
+.crumb{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:11.6px;font-weight:750;
+  letter-spacing:-.01em;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.crumb a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.38);padding-bottom:1px}
+.crumb a:hover{border-color:#fff}
+.crumb .sep{opacity:.62;font-weight:600}
+.crumb [aria-current]{color:rgba(255,255,255,.94)}
+.hero h1{margin:0;font-size:clamp(21px,5.9vw,26px);font-weight:800;letter-spacing:-.05em;line-height:1.16;
+  text-shadow:0 2px 20px rgba(0,0,0,.3);word-break:keep-all}
+.hero h1 .mark{display:inline-block;position:relative}
+.hero h1 .mark::after{content:"";position:absolute;left:0;right:2px;bottom:-.14em;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(147,221,184,.9),rgba(147,221,184,.15))}
+.hero .sub{margin:9px 0 0;max-width:42em;font-size:clamp(12.2px,3.3vw,13.4px);line-height:1.5;
+  color:rgba(255,255,255,.93);text-shadow:0 1px 14px rgba(0,0,0,.34);word-break:keep-all}
+.hero-titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.hero-titlerow h1{min-width:0}
+.install,.hero-install{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font:inherit;cursor:pointer;
+  font-weight:700;letter-spacing:-.02em;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.hero-install{flex:0 0 auto;margin:0;padding:6px 11px;font-size:11.8px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.72);color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-install .hi-ic{font-size:12.5px;line-height:1}
+.hero-install .hi-st{display:none}
+@media(hover:hover){.hero-install:hover{background:#fff;border-color:#fff;color:var(--green-d)}}
+.hero-install:focus-visible{outline:3px solid rgba(255,255,255,.85);outline-offset:2px}
+
+/* ── 검색 + 가까운순 (지역 사이트와 같은 모양) ─────────────────────── */
+.toolbar{padding:11px 0 0}
+.searchrow{display:flex;align-items:center;gap:8px}
+.searchrow .searchbox{flex:1 1 auto;min-width:0}
+.searchbox{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh1);
+  transition:border-color .18s ease,box-shadow .18s ease}
+.searchbox:focus-within{border-color:var(--green-l);box-shadow:0 0 0 3px rgba(31,107,82,.1)}
+.searchbox .sic{display:flex;color:var(--muted2);flex:0 0 auto}
+.searchbox input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:15px;
+  color:var(--ink);outline:none;letter-spacing:-.01em}
+.searchbox input::placeholder{color:#a3ada7}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox .clear{display:none;flex:0 0 auto;border:0;width:22px;height:22px;border-radius:50%;background:#e6eae4;color:#5f6b64;
+  font-size:14px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0 0 1px}
+.searchbox.has-q .clear{display:flex}
+.georow{display:flex;align-items:center;gap:9px;margin-top:9px;flex-wrap:wrap}
+.geobtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;white-space:nowrap;
+  border:1px solid var(--green-l);background:#fff;color:var(--green-d);font:inherit;font-size:13px;font-weight:700;
+  letter-spacing:-.02em;cursor:pointer;box-shadow:0 1px 2px rgba(22,33,28,.05);transition:background .16s,color .16s,box-shadow .16s}
+.geobtn svg{width:15px;height:15px;flex:0 0 auto}
+.geobtn .gtx{white-space:nowrap}
+@media(hover:hover){.geobtn:hover{background:#f3f9f5}}
+.geobtn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 5px 14px rgba(31,107,82,.25)}
+.geobtn[aria-pressed="true"] svg{color:#c8ecd8}
+.geobtn[disabled]{opacity:.65;cursor:default}
+.geomsg{font-size:11.8px;color:var(--muted);line-height:1.45;letter-spacing:-.01em}
+.geomsg.warn{color:#a8611a}
+
+/* ── 자치구 그리드 ───────────────────────────────────────────────── */
+main{flex:1 0 auto;display:flex;flex-direction:column;padding-top:10px;padding-bottom:4px}
+.regions-wrap{display:flex;flex-direction:column;min-height:0}
+.gridnote{margin:0 0 9px;font-size:12.2px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.gridnote b{color:var(--green-d)}
+.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+  margin:0;padding:0;list-style:none}
+.regions li{display:flex;min-width:0}
+.card{--c:#1f6b52;--cb:rgba(31,107,82,.10);--ct:rgba(31,107,82,.055);
+  position:relative;display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:0 5px;
+  min-height:var(--row-h);padding:6px 27px 6px 15px;
+  background:
+    radial-gradient(122% 132% at -10% -24%, var(--ct) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#fff 0%,#f7faf8 100%);
+  border:1px solid rgba(21,94,54,.12);border-radius:14px;
+  box-shadow:0 1px 1px rgba(21,94,54,.04),0 3px 9px rgba(21,94,54,.06);
+  text-decoration:none;overflow:hidden;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,border-color .18s ease}
+.card::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:calc(100% - 20px);border-radius:0 3px 3px 0;background:var(--c);
+  opacity:.72;transition:opacity .18s ease,height .18s ease}
+.card .ar{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:var(--cb);color:var(--c);
+  transition:transform .18s ease,background .18s ease}
+.card .ar::before{content:"";display:block;width:5.5px;height:5.5px;margin-left:-2px;
+  border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;
+  transform:rotate(45deg);opacity:.92}
+.card b{display:block;font-size:clamp(17px,4.9vw,20px);font-weight:800;letter-spacing:-.05em;line-height:1.2;
+  color:var(--ink);word-break:keep-all;white-space:nowrap;text-align:center}
+.card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.card:active{transform:translateY(0) scale(.98);
+  box-shadow:0 1px 2px rgba(21,94,54,.07)}
+@media(hover:hover){
+  .card:hover{transform:translateY(-2px);border-color:rgba(31,107,82,.22);
+    box-shadow:0 2px 4px rgba(21,94,54,.06),0 11px 24px rgba(21,94,54,.10)}
+  .card:hover::before{opacity:1;height:calc(100% - 12px)}
+  .card:hover .ar{transform:translateY(-50%) translateX(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.card::before,.card .ar{transition:none}
+}
+/* 준비 중인 자치구 — 아직 사이트가 없는 곳. 눌리지 않는 카드로 나란히 둔다. */
+.card.soon{--c:#8e9790;--cb:rgba(110,120,113,.12);--ct:rgba(110,120,113,.05);
+  background:linear-gradient(180deg,#fbfcf9 0%,#f3f5f0 100%);
+  border-style:dashed;border-color:rgba(21,94,54,.16);box-shadow:none;cursor:default;
+  padding:6px 14px 6px 15px}
+.card.soon::before{opacity:.28;height:calc(100% - 26px)}
+.card.soon b{color:#808a83;font-weight:750}
+.card.soon .soonp{position:static;transform:none;flex:0 0 auto;margin-left:2px;
+  padding:2px 7px;border-radius:999px;background:#eceee7;color:#828c85;
+  font-size:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+@media(hover:hover){.card.soon:hover{transform:none;box-shadow:none;border-color:rgba(21,94,54,.16)}}
+/* 내 위치와의 거리 배지 */
+.distb{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;
+  background:#eef4ef;color:#2f6b4f;font-size:10.8px;font-weight:750;letter-spacing:-.01em;
+  font-style:normal;vertical-align:middle;white-space:nowrap}
+.distb.near{background:#fff2d8;color:#8a5a12}
+
+/* 카드 수가 홀수면 마지막 한 장이 혼자 남는다 → 그 한 장만 가운데 한 칸 폭으로 둔다 */
+.regions li:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+.regions li:last-child:nth-child(odd) .card{flex:0 0 calc(50% - 3.5px)}
+@media(min-width:600px){
+  .regions li:last-child:nth-child(odd) .card{flex:0 0 calc(20% - 5.6px)}
+}
+@media(min-width:900px){
+  .regions li:last-child:nth-child(odd) .card{flex:0 0 calc(20% - 8px)}
+}
+
+/* 검색 결과 없음 */
+.empty{margin:14px 0 0;padding:14px 13px;border:1px dashed var(--line);border-radius:13px;background:#fbfcf9;
+  font-size:12.8px;line-height:1.55;color:var(--muted);text-align:center;word-break:keep-all}
+.empty b{color:var(--ink2)}
+.empty button{margin-left:4px;padding:6px 12px;border:1px solid var(--green-l);border-radius:999px;
+  background:#fff;color:var(--green-d);font:inherit;font-size:12.4px;font-weight:800;cursor:pointer}
+
+/* ── 할인·핫딜 바로가기 ─────────────────────────────────────────── */
+.quick{margin-top:16px}
+.gridtt{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:12.4px;font-weight:800;
+  color:var(--green-d);letter-spacing:-.02em}
+.gridtt::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--green-l)}
+.gridtt .nc{font-size:11.4px;font-weight:700;color:var(--muted);letter-spacing:0}
+.qlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.qlink{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:7px 10px;
+  border-radius:13px;border:1px solid rgba(21,94,54,.14);
+  background:linear-gradient(180deg,#fff 0%,#f7faf8 100%);color:var(--green-d);
+  font-size:12.4px;font-weight:800;letter-spacing:-.035em;text-decoration:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,border-color .18s ease}
+.qlink .qa{flex:0 0 auto;opacity:.5;font-weight:700}
+.qlink.hot{grid-column:1/-1;border:0;color:#fff;
+  background:linear-gradient(92deg,#e11d1d 0%,#f4511e 48%,#ff9500 100%);
+  box-shadow:0 2px 10px rgba(140,30,0,.22)}
+.qlink.hot .qa{opacity:.92}
+@media(hover:hover){
+  .qlink:not(.hot):hover{transform:translateY(-1px);border-color:rgba(31,107,82,.3);
+    box-shadow:0 2px 4px rgba(21,94,54,.06),0 8px 18px rgba(21,94,54,.10)}
+  .qlink.hot:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(140,30,0,.3)}
+}
+.qlink:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(min-width:600px){
+  .qlinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .qlink{min-height:46px;font-size:13px}
+}
+
+.footnote{margin:14px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:#fbfcf9}
+.footnote p{margin:0;font-size:11.6px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.footnote p + p{margin-top:3px}
+.footnote a{color:var(--green-d);font-weight:700;text-decoration:none;border-bottom:1px solid var(--green-l)}
+
+/* ── 권역 이동 (충남·세종 · 서울 · 경기 · 전북 · 전남·광주 · 충북 · 강원 · 경북 · 경남) ──
+   지금 보고 있는 권역은 초록으로 채워 두고 흰 점으로 '현재'를 표시한다. */
+.hubnav{margin-top:16px}
+.hubnav .hn-in{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.hubnav .hn-tt{display:flex;align-items:center;gap:6px;margin:0 0 7px;
+  font-size:11.6px;font-weight:750;letter-spacing:-.01em;color:var(--muted)}
+.hubnav .hn-tt::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--green-l)}
+.hubnav .hn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.hubnav .hn-list>:last-child:nth-child(odd){grid-column:1/-1}
+.hubnav-link{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;
+  min-height:46px;padding:6px 9px;border-radius:13px;border:1px solid rgba(21,94,54,.14);
+  background:linear-gradient(180deg,#fff 0%,#f7faf8 100%);color:var(--green-d);
+  font-size:clamp(11.8px,3.35vw,14.4px);font-weight:800;letter-spacing:-.045em;
+  text-decoration:none;white-space:nowrap;word-break:keep-all;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s ease,border-color .18s ease}
+.hubnav-link .hn-ar{position:relative;flex:0 0 auto;width:10px;height:10px;opacity:.45}
+.hubnav-link .hn-ar::before{content:"";position:absolute;left:0;top:2px;width:5px;height:5px;
+  border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.hubnav-link[aria-current="page"]{background:linear-gradient(180deg,#24795c 0%,#1a5a45 100%);
+  border-color:#155141;color:#fff;box-shadow:0 2px 8px rgba(21,81,65,.22);cursor:default}
+.hubnav-link[aria-current="page"]::before{content:"";flex:0 0 auto;width:5px;height:5px;
+  border-radius:50%;background:#fff;opacity:.95}
+.hubnav-link[aria-current="page"] .hn-ar{display:none}
+.hubnav-link:not([aria-current]):focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(hover:hover){
+  .hubnav-link:not([aria-current]):hover{transform:translateY(-1px);border-color:rgba(31,107,82,.3);
+    box-shadow:0 2px 4px rgba(21,94,54,.06),0 8px 18px rgba(21,94,54,.10)}
+  .hubnav-link:not([aria-current]):hover .hn-ar{opacity:.9}
+}
+@media(min-width:600px){
+  .hubnav .hn-list{gap:10px;max-width:1000px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hubnav .hn-list>:last-child:nth-child(odd){grid-column:1/-1}
+  .hubnav-link{min-height:50px;font-size:15px;padding:6px 12px}
+  .hubnav-link .hn-ar{width:12px;height:12px}
+  .hubnav-link .hn-ar::before{left:1px;top:3px;width:5.5px;height:5.5px}
+}
+@media(min-width:1080px){
+  /* 권역 9곳을 PC에서는 한 줄에 — 버튼 높이·글자 크기는 그대로 */
+  .hubnav .hn-list{max-width:1240px;grid-template-columns:repeat(9,minmax(0,1fr))}
+  .hubnav .hn-list>:last-child:nth-child(odd){grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){.hubnav-link{transition:none}}
+
+footer{margin-top:14px;padding:14px 0 22px;border-top:1px solid var(--line);background:#f0f2ee}
+footer .fw{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
+  max-width:var(--maxw);margin:0 auto;padding:0 18px}
+footer .fl{display:inline-flex;align-items:flex-start;gap:7px;font-size:11.6px;color:var(--muted2);letter-spacing:-.01em;word-break:keep-all}
+footer .fdot{width:5px;height:5px;border-radius:50%;background:var(--green-l);flex:0 0 auto;margin-top:.62em}
+footer .fright{margin-left:auto;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none;font-size:11.6px}
+footer a:hover{color:var(--green-d);text-decoration:underline}
+footer .fguide{flex:1 1 100%;margin:3px 0 0;font-size:11.6px;line-height:1.5;letter-spacing:-.01em}
+footer .fguide a{display:inline-block;padding:6px 2px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+@media(hover:hover){footer .fguide a:hover{color:var(--green-d);border-color:var(--green-l)}}
+footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--muted2);word-break:keep-all}
+
+@media(max-width:560px){
+  .hero-titlerow{gap:8px}
+  .hero-install{padding:5px 9px;font-size:11.2px}
+  .hero-scrim{background:
+    linear-gradient(180deg,rgba(9,24,18,.66) 0%,rgba(9,24,18,.5) 46%,rgba(9,24,18,.62) 100%),
+    linear-gradient(97deg,rgba(10,27,20,.72) 0%,rgba(10,27,20,.5) 42%,rgba(10,27,20,.28) 72%,rgba(10,27,20,.18) 100%)}
+  footer .fw{flex-direction:column;align-items:flex-start;gap:7px}
+  footer .fright{margin-left:0}
+}
+@media(max-width:400px){
+  .hero-titlerow h1{font-size:20px}
+  .hero-install .hi-tx{display:none}
+  .hero-install .hi-st{display:inline}
+  .hero-install{padding:5px 8px;font-size:11px}
+  .card{padding:6px 23px 6px 13px}
+  .geobtn{padding:7px 10px;font-size:12.4px;gap:5px}
+  .geobtn svg{width:14px;height:14px}
+  .card b{font-size:16.6px}
+  .distb{font-size:10px;padding:1px 5px}
+  .card.soon{padding:6px 11px 6px 12px}
+  .card.soon .soonp{font-size:9.4px;padding:2px 6px}
+}
+
+/* 태블릿·PC: 5열 × 다행 */
+@media(min-width:600px){
+  :root{--row-h:clamp(60px,8.2vh,68px)}
+  .regions{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .hero h1{font-size:clamp(26px,3.2vw,34px)}
+  .hero .sub{font-size:clamp(13.4px,1.3vw,15px)}
+  main{padding-top:12px}
+  .gridnote{font-size:12.8px}
+}
+@media(min-width:900px){
+  :root{--row-h:clamp(64px,8vh,70px)}
+  .hero-inner{padding-top:24px;padding-bottom:28px}
+  .hero h1{font-size:clamp(32px,2.9vw,42px)}
+  .hero .sub{margin-top:11px;font-size:16px}
+  .regions{gap:10px}
+  .card{border-radius:18px;padding:6px 32px 6px 18px}
+  .card::before{width:4px}
+  .card .ar{right:12px;width:21px;height:21px}
+  .card b{font-size:20px}
+  .card.soon{padding:6px 16px 6px 18px}
+  .footnote{margin-top:16px}
+  .searchbox{height:50px}
+  .searchbox input{font-size:15.5px}
+}
+/* PC에서 세로 여유가 있으면 그리드를 화면 가운데에 둔다 */
+@media(min-width:900px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
+  main{justify-content:center}
+}
+
+/* ── 홈 화면에 추가 안내 모달 ─────────────────────────── */
+.imodal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:rgba(12,24,19,.5)}
+.imodal[hidden]{display:none}
+.im-card{width:100%;max-width:390px;max-height:86vh;overflow:auto;background:#fff;border-radius:18px;
+  padding:18px 18px 14px;box-shadow:var(--sh3)}
+.im-card h3{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.im-card>p{margin:0 0 12px;font-size:12.4px;color:var(--muted);line-height:1.55}
+.im-tabs{display:flex;gap:6px;margin:0 0 12px}
+.im-tabs button{flex:1 1 0;padding:7px 6px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  color:var(--ink2);font:inherit;font-size:12.4px;font-weight:700;cursor:pointer}
+.im-tabs button[aria-selected="true"]{background:var(--green-s);border-color:var(--green-l);color:var(--green-d)}
+.im-step{display:flex;gap:9px;margin:0 0 10px;font-size:12.8px;line-height:1.5;color:var(--ink2)}
+.im-step>b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--green-s);color:var(--green-d);
+  font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.im-step span{flex:1 1 auto;min-width:0}
+.im-step span b{font-weight:750;color:var(--ink)}
+.im-close{width:100%;margin-top:4px;padding:10px;border:0;border-radius:11px;background:var(--green);color:#fff;
+  font:inherit;font-size:13.5px;font-weight:750;cursor:pointer}
+</style>
+<meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
+<meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "서울 통합생활정보", "url": "https://seosan-info.github.io/seoul/", "description": "서울 25개 자치구의 시내버스·지하철 시간표, 야간·휴일 병원·약국, 아이랑 갈 만한 곳, 축제·공연, 마트 휴무일·할인을 자치구별로 모은 생활정보 허브입니다.", "inLanguage": "ko-KR", "isPartOf": {"@type": "WebSite", "name": "서울 통합생활정보", "url": "https://seosan-info.github.io/seoul/"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "생활정보 전체", "item": "https://seosan-info.github.io/"}, {"@type": "ListItem", "position": 2, "name": "서울특별시", "item": "https://seosan-info.github.io/seoul/"}]}, "hasPart": [{"@type": "WebPage", "name": "서초구 생활정보", "url": "https://seosan-info.github.io/seoul-seocho/"}, {"@type": "WebPage", "name": "강남구 생활정보", "url": "https://seosan-info.github.io/seoul-gangnam/"}, {"@type": "WebPage", "name": "송파구 생활정보", "url": "https://seosan-info.github.io/seoul-songpa/"}, {"@type": "WebPage", "name": "강동구 생활정보", "url": "https://seosan-info.github.io/seoul-gangdong/"}]}</script>
+</head>
+<body>
+
+<a class="dealdock" data-hotdeal-topbar="1" href="https://seosan-info.github.io/hotdeal/" target="_blank" rel="noopener noreferrer" aria-label="오늘의 실시간 쿠팡 핫딜 바로보기 (새 탭)">
+  <span class="dl-in"><b><span aria-hidden="true">🔥</span> <span class="dt-tx">오늘의 실시간 쿠팡 핫딜</span> <span class="db-cta">바로보기 <span aria-hidden="true">→</span></span></b></span>
+</a>
+
+<header class="hero" id="top">
+  <div class="hero-visual">
+    <img src="./banner.jpg" alt="한강과 서울 도심 스카이라인, 고궁 지붕과 가족이 산책하는 저녁 풍경을 그린 수채화" width="1600" height="840" fetchpriority="high" decoding="async">
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-card">
+      <nav class="crumb" aria-label="위치">
+        <a href="https://seosan-info.github.io/">🏠 생활정보 전체</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">서울특별시</span>
+      </nav>
+      <div class="hero-titlerow">
+        <h1><span class="mark">서울 통합생활정보</span></h1>
+        <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
+      </div>
+      <p class="sub">종로·중구부터 강남·송파·강동까지, 서울 25개 자치구 생활정보를 한 곳에서 골라 보세요. 지금은 서초·강남·송파·강동 4개 구가 열려 있습니다.</p>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="searchrow">
+      <div class="searchbox" id="searchbox">
+        <span class="sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="자치구 이름으로 찾기" aria-label="자치구 검색">
+        <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+      <button class="geobtn" id="geobtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s6.9-6 6.9-10.9a6.9 6.9 0 1 0-13.8 0C5.1 15.2 12 21.2 12 21.2Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        <span class="gtx">가까운순</span>
+      </button>
+    </div>
+    <div class="georow">
+      <span class="geomsg" id="geomsg" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="regions-wrap">
+    <p class="gridnote">지금은 <b>서초·강남·송파·강동</b> 4개 구가 열려 있습니다. 나머지 21개 구는 사이트가 열리는 대로 이 목록에서 바로 연결됩니다.</p>
+    <ul class="regions" id="regions" aria-label="서울 자치구 생활정보 선택">
+      <li data-r="seocho" data-name="서초구" data-en="seocho" data-lat="37.4837" data-lng="127.0324" data-open="1"><a class="card" style="--c:#2c8a5b;--cb:rgba(44,138,91,0.13);--ct:rgba(44,138,91,0.055)" href="https://seosan-info.github.io/seoul-seocho/"><b>서초구</b><i class="distb" hidden></i><span class="ar" aria-hidden="true"></span></a></li>
+      <li data-r="gangnam" data-name="강남구" data-en="gangnam" data-lat="37.5172" data-lng="127.0473" data-open="1"><a class="card" style="--c:#1f6b52;--cb:rgba(31,107,82,0.13);--ct:rgba(31,107,82,0.055)" href="https://seosan-info.github.io/seoul-gangnam/"><b>강남구</b><i class="distb" hidden></i><span class="ar" aria-hidden="true"></span></a></li>
+      <li data-r="songpa" data-name="송파구" data-en="songpa" data-lat="37.5145" data-lng="127.1059" data-open="1"><a class="card" style="--c:#b9801c;--cb:rgba(185,128,28,0.13);--ct:rgba(185,128,28,0.055)" href="https://seosan-info.github.io/seoul-songpa/"><b>송파구</b><i class="distb" hidden></i><span class="ar" aria-hidden="true"></span></a></li>
+      <li data-r="gangdong" data-name="강동구" data-en="gangdong" data-lat="37.5301" data-lng="127.1238" data-open="1"><a class="card" style="--c:#6b4fa0;--cb:rgba(107,79,160,0.13);--ct:rgba(107,79,160,0.055)" href="https://seosan-info.github.io/seoul-gangdong/"><b>강동구</b><i class="distb" hidden></i><span class="ar" aria-hidden="true"></span></a></li>
+      <li data-r="jongno" data-name="종로구" data-en="jongno" data-lat="37.5735" data-lng="126.979" data-open="0"><div class="card soon" style="--c:#8a6a2c;--cb:rgba(138,106,44,0.13);--ct:rgba(138,106,44,0.055)"><b>종로구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="jung" data-name="중구" data-en="jung" data-lat="37.5636" data-lng="126.9976" data-open="0"><div class="card soon" style="--c:#a8333f;--cb:rgba(168,51,63,0.13);--ct:rgba(168,51,63,0.055)"><b>중구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="yongsan" data-name="용산구" data-en="yongsan" data-lat="37.5324" data-lng="126.9906" data-open="0"><div class="card soon" style="--c:#2f6fb0;--cb:rgba(47,111,176,0.13);--ct:rgba(47,111,176,0.055)"><b>용산구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="seongdong" data-name="성동구" data-en="seongdong" data-lat="37.5633" data-lng="127.0371" data-open="0"><div class="card soon" style="--c:#0f8b8d;--cb:rgba(15,139,141,0.13);--ct:rgba(15,139,141,0.055)"><b>성동구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="gwangjin" data-name="광진구" data-en="gwangjin" data-lat="37.5384" data-lng="127.0823" data-open="0"><div class="card soon" style="--c:#8a4fa8;--cb:rgba(138,79,168,0.13);--ct:rgba(138,79,168,0.055)"><b>광진구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="dongdaemun" data-name="동대문구" data-en="dongdaemun" data-lat="37.5744" data-lng="127.0396" data-open="0"><div class="card soon" style="--c:#b0562c;--cb:rgba(176,86,44,0.13);--ct:rgba(176,86,44,0.055)"><b>동대문구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="jungnang" data-name="중랑구" data-en="jungnang" data-lat="37.6063" data-lng="127.0927" data-open="0"><div class="card soon" style="--c:#3c7a58;--cb:rgba(60,122,88,0.13);--ct:rgba(60,122,88,0.055)"><b>중랑구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="seongbuk" data-name="성북구" data-en="seongbuk" data-lat="37.5894" data-lng="127.0167" data-open="0"><div class="card soon" style="--c:#7a4b8f;--cb:rgba(122,75,143,0.13);--ct:rgba(122,75,143,0.055)"><b>성북구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="gangbuk" data-name="강북구" data-en="gangbuk" data-lat="37.6396" data-lng="127.0257" data-open="0"><div class="card soon" style="--c:#6f7a24;--cb:rgba(111,122,36,0.13);--ct:rgba(111,122,36,0.055)"><b>강북구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="dobong" data-name="도봉구" data-en="dobong" data-lat="37.6688" data-lng="127.0471" data-open="0"><div class="card soon" style="--c:#a9701a;--cb:rgba(169,112,26,0.13);--ct:rgba(169,112,26,0.055)"><b>도봉구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="nowon" data-name="노원구" data-en="nowon" data-lat="37.6542" data-lng="127.0568" data-open="0"><div class="card soon" style="--c:#4a6fa8;--cb:rgba(74,111,168,0.13);--ct:rgba(74,111,168,0.055)"><b>노원구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="eunpyeong" data-name="은평구" data-en="eunpyeong" data-lat="37.6027" data-lng="126.9291" data-open="0"><div class="card soon" style="--c:#2c8a5b;--cb:rgba(44,138,91,0.13);--ct:rgba(44,138,91,0.055)"><b>은평구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="seodaemun" data-name="서대문구" data-en="seodaemun" data-lat="37.5791" data-lng="126.9368" data-open="0"><div class="card soon" style="--c:#a0566f;--cb:rgba(160,86,111,0.13);--ct:rgba(160,86,111,0.055)"><b>서대문구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="mapo" data-name="마포구" data-en="mapo" data-lat="37.5663" data-lng="126.9019" data-open="0"><div class="card soon" style="--c:#c25a6a;--cb:rgba(194,90,106,0.13);--ct:rgba(194,90,106,0.055)"><b>마포구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="yangcheon" data-name="양천구" data-en="yangcheon" data-lat="37.517" data-lng="126.8664" data-open="0"><div class="card soon" style="--c:#17789c;--cb:rgba(23,120,156,0.13);--ct:rgba(23,120,156,0.055)"><b>양천구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="gangseo" data-name="강서구" data-en="gangseo" data-lat="37.5509" data-lng="126.8495" data-open="0"><div class="card soon" style="--c:#2f5fa0;--cb:rgba(47,95,160,0.13);--ct:rgba(47,95,160,0.055)"><b>강서구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="guro" data-name="구로구" data-en="guro" data-lat="37.4954" data-lng="126.8874" data-open="0"><div class="card soon" style="--c:#4f7a22;--cb:rgba(79,122,34,0.13);--ct:rgba(79,122,34,0.055)"><b>구로구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="geumcheon" data-name="금천구" data-en="geumcheon" data-lat="37.4569" data-lng="126.8956" data-open="0"><div class="card soon" style="--c:#8a6a2c;--cb:rgba(138,106,44,0.13);--ct:rgba(138,106,44,0.055)"><b>금천구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="yeongdeungpo" data-name="영등포구" data-en="yeongdeungpo" data-lat="37.5264" data-lng="126.8963" data-open="0"><div class="card soon" style="--c:#a8333f;--cb:rgba(168,51,63,0.13);--ct:rgba(168,51,63,0.055)"><b>영등포구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="dongjak" data-name="동작구" data-en="dongjak" data-lat="37.5124" data-lng="126.9393" data-open="0"><div class="card soon" style="--c:#5a6fb0;--cb:rgba(90,111,176,0.13);--ct:rgba(90,111,176,0.055)"><b>동작구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+      <li data-r="gwanak" data-name="관악구" data-en="gwanak" data-lat="37.4784" data-lng="126.9516" data-open="0"><div class="card soon" style="--c:#2e7d6a;--cb:rgba(46,125,106,0.13);--ct:rgba(46,125,106,0.055)"><b>관악구</b><i class="distb" hidden></i><span class="soonp" aria-hidden="true">준비 중</span></div></li>
+    </ul>
+    <p class="empty" id="empty" hidden>‘<b id="emptyq"></b>’에 맞는 자치구가 없습니다. <button type="button" id="emptyreset">전체 25개 구 보기</button></p>
+
+    <div class="quick">
+      <p class="gridtt">할인·핫딜 <span class="nc">바로가기</span></p>
+      <div class="qlinks">
+        <a class="qlink hot" href="https://seosan-info.github.io/hotdeal/">🔥 오늘의 실시간핫딜 <span class="qa" aria-hidden="true">→</span></a>
+        <a class="qlink" href="https://seosan-info.github.io/seoul-seocho/guide/deal/">🎁 서초구 내주변할인</a>
+        <a class="qlink" href="https://seosan-info.github.io/seoul-gangnam/guide/deal/">🎁 강남구 내주변할인</a>
+        <a class="qlink" href="https://seosan-info.github.io/seoul-songpa/guide/deal/">🎁 송파구 내주변할인</a>
+        <a class="qlink" href="https://seosan-info.github.io/seoul-gangdong/guide/deal/">🎁 강동구 내주변할인</a>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <p>자치구 사이트는 병의원·약국·마트 같은 생활 업소를 네이버지도·카카오맵에서 교차 확인해 정리하고, 축제·공연과 할인·이벤트, 버스·지하철 시간표를 계속 보완하고 있습니다.</p>
+      <p>정보가 달라졌거나 빠진 곳이 있으면 각 자치구 사이트 아래 <b>정보 수정 제보</b>로 알려 주세요. 아직 열리지 않은 구는 사이트가 준비되는 대로 이 목록에서 바로 연결됩니다.</p>
+    </div>
+  </div>
+</main>
+
+<nav class="hubnav" aria-label="권역 이동">
+  <div class="hn-in">
+    <p class="hn-tt" id="hubnav-tt">권역 이동</p>
+    <div class="hn-list">
+      <a class="hubnav-link" href="https://seosan-info.github.io/">충남·세종<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/seoul/" aria-current="page">서울<span class="sr"> · 현재 보고 있는 권역</span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/gyeonggi/">경기<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/jeonbuk/">전북<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/jeonnam/">전남·광주<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/chungbuk/">충북<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/gangwon/">강원<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/gyeongbuk/">경북<span class="hn-ar" aria-hidden="true"></span></a>
+      <a class="hubnav-link" href="https://seosan-info.github.io/gyeongnam/">경남<span class="hn-ar" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</nav>
+
+<footer>
+  <div class="fw">
+    <span class="fl"><span class="fdot"></span>서울 통합생활정보 · 자치구 25곳(열린 곳 4곳) · 네이버지도·카카오맵 교차확인</span>
+    <span class="fright"><a href="#top" id="totop">맨 위로</a></span>
+    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
+    <p class="fnote">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <p class="fnote" style="margin-top:4px">포함 각 자치구 사이트 데이터 출처: 건강보험심사평가원 · 카카오맵 · 서울시 버스정보</p>
+  </div>
+</footer>
+
+<div class="imodal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="imtitle" hidden>
+  <div class="im-card">
+    <h3 id="imtitle">홈 화면에 추가</h3>
+    <p>주소를 다시 치지 않고 홈 화면 아이콘으로 한 번에 열 수 있어요. 앱처럼 전체 화면으로 열립니다.</p>
+    <div class="im-tabs" id="imtabs" role="tablist" aria-label="기기 선택">
+      <button type="button" role="tab" data-os="android" aria-selected="true">안드로이드</button>
+      <button type="button" role="tab" data-os="ios" aria-selected="false">아이폰</button>
+    </div>
+    <div id="imosbody"></div>
+    <button class="im-close" type="button" id="imclose">닫기</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  /* 허브로 들어온 주소의 물음표 부분을 그대로 붙잡아 둔다.
+     자치구 사이트에서 ?me=1 로 넘어오면 자치구 링크에도 그대로 이어 준다. */
+  var RAW_SEARCH = String(location.search || '');
+
+  function passQuery(){
+    try{
+      if (!RAW_SEARCH || RAW_SEARCH === '?') return;
+      var extra = RAW_SEARCH.replace(/^\?/, '');
+      if (!extra) return;
+      var links = document.querySelectorAll('a.card[href], a.hubnav-link[href]:not([aria-current]), a.qlink[href]');
+      for (var i = 0; i < links.length; i++){
+        var a = links[i];
+        var href = a.getAttribute('href');
+        if (!href || href.indexOf('#') === 0) continue;
+        a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + extra);
+      }
+    }catch(e){}
+  }
+  passQuery();
+
+  /* ── 비공개 방문 통계 (화면에는 아무것도 표시하지 않음) ──────────────
+     다른 허브와 같은 방식으로 Firebase RTDB(site_stats/seoul)에 조회수만 남긴다.
+     집계 제외: 자동 검증 브라우저(navigator.webdriver) · 로컬 파일(file:) ·
+     우리 테스트용 ?notrack=1 · 한 번 ?me=1 로 설정한 내 기기(localStorage) */
+  var STAT_URL = 'https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats/seoul.json';
+  var STAT_ME_KEY = 'stat_ignore_me';
+  var STAT_NT_KEY = 'site_notrack';
+  var STAT_NT_OLD = 'stat_notrack';
+  function statQuery(){
+    try{ return new URLSearchParams(RAW_SEARCH.replace(/^\?/, '')); }catch(e){ return null; }
+  }
+  function statToast(msg){
+    try{
+      if (!document.body) return;
+      var n = document.getElementById('stat-toast');
+      if (!n){
+        n = document.createElement('div');
+        n.id = 'stat-toast';
+        n.setAttribute('role', 'status');
+        n.style.cssText = 'position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 36px);padding:10px 16px;border-radius:999px;background:rgba(17,24,39,.94);color:#fff;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.02em;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.24);opacity:0;transition:opacity .25s ease;pointer-events:none;word-break:keep-all';
+        document.body.appendChild(n);
+      }
+      n.textContent = msg;
+      n.style.opacity = '1';
+      clearTimeout(statToast._t);
+      statToast._t = setTimeout(function(){ n.style.opacity = '0'; }, 2400);
+    }catch(e){}
+  }
+  function statMeSetup(){
+    try{
+      var q = statQuery();
+      if (!q) return;
+      var acted = false;
+      var ntSet = function(){
+        try{ localStorage.setItem(STAT_NT_KEY, '1'); }catch(e){}
+        try{ localStorage.setItem(STAT_NT_OLD, '1'); }catch(e){}
+        try{ sessionStorage.setItem(STAT_NT_KEY, '1'); }catch(e){}
+        try{ sessionStorage.setItem(STAT_NT_OLD, '1'); }catch(e){}
+      };
+      var ntClear = function(){
+        try{ localStorage.removeItem(STAT_NT_KEY); localStorage.removeItem(STAT_NT_OLD); localStorage.removeItem(STAT_ME_KEY); }catch(e){}
+        try{ sessionStorage.removeItem(STAT_NT_KEY); sessionStorage.removeItem(STAT_NT_OLD); }catch(e){}
+      };
+      if (q.get('notrack') === '1' || q.get('me') === '1'){
+        ntSet();
+        statToast('이 브라우저는 조회수에서 제외됩니다 (?track=1 로 해제)');
+        acted = true;
+      } else if (q.get('track') === '1' || q.get('me') === '0'){
+        ntClear();
+        statToast('조회수 집계에 다시 포함됩니다');
+        acted = true;
+      }
+      q.delete('me'); q.delete('notrack'); q.delete('track');
+      var qs = q.toString();
+      if (acted){
+        try{ history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || '')); }catch(e){}
+      }
+    }catch(e){}
+  }
+  function statOff(){
+    try{
+      if (navigator.webdriver === true) return true;
+      if (location.protocol === 'file:') return true;
+      var q = statQuery();
+      if (q && q.get('notrack') === '1') return true;
+      if (q && q.get('track') === '1') return false;
+      try{ if (localStorage.getItem(STAT_NT_KEY) === '1') return true; }catch(e){}
+      try{ if (localStorage.getItem(STAT_NT_OLD) === '1') return true; }catch(e){}
+      try{ if (sessionStorage.getItem(STAT_NT_KEY) === '1') return true; }catch(e){}
+      try{ if (sessionStorage.getItem(STAT_NT_OLD) === '1') return true; }catch(e){}
+      try{ if (localStorage.getItem(STAT_ME_KEY) === '1') return true; }catch(e){}
+    }catch(e){}
+    return false;
+  }
+  function statDay(){
+    try{
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      return d.toISOString().slice(0, 10);
+    }catch(e){ return 'unknown'; }
+  }
+  function statView(){
+    try{
+      if (statOff()) return;
+      var o = {};
+      o['total/views'] = {'.sv':{increment:1}};
+      o['daily/' + statDay() + '/views'] = {'.sv':{increment:1}};
+      fetch(STAT_URL, {method:'PATCH', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(o), keepalive:true, cache:'no-store'}).catch(function(){});
+    }catch(e){}
+  }
+  statMeSetup();
+  statView();
+
+  /* ── 홈 화면에 추가 ───────────────────────────────────
+     설치 조건(HTTPS + 서비스워커)은 페이지를 읽자마자 갖춰야 한다 → 스크립트 맨 앞에서 등록. */
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function(){});
+  var deferredPrompt = null;
+  var deferredWaits = [];
+  var IM_STEPS = {
+    android: ['크롬은 오른쪽 위 <b>⋮</b> 메뉴를 엽니다.', '<b>홈 화면에 추가</b>(또는 앱 설치)를 누르고 <b>추가</b>를 선택합니다.',
+      '삼성 인터넷은 주소창 오른쪽 <b>↓</b> 아이콘을 누르거나, 크롬·삼성 인터넷 메뉴(<b>⋮ / ☰</b>)에서 <b>홈 화면에 추가</b>(또는 앱 설치)를 선택합니다.'],
+    samsung: ['주소창 오른쪽의 <b>↓</b>(또는 <b>+</b>) 설치 아이콘을 누릅니다. 아이콘이 없으면 오른쪽 아래 <b>☰</b> 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 고릅니다.',
+      '<b>추가</b>를 누르면 홈 화면에 아이콘이 생기고, 앱처럼 전체 화면으로 열립니다.'],
+    ios: ['사파리 하단의 <b>공유</b> 버튼을 누릅니다.', '목록에서 <b>홈 화면에 추가</b>를 선택하고 <b>추가</b>를 누릅니다.']
+  };
+  function isSamsungBrowser(){ return /SamsungBrowser/i.test(navigator.userAgent || ''); }
+  function imSteps(os){
+    if (os === 'android' && isSamsungBrowser()) return IM_STEPS.samsung;
+    return IM_STEPS[os] || IM_STEPS.android;
+  }
+  function isIOS(){
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function imRender(os){
+    var body = document.getElementById('imosbody');
+    if (!body) return;
+    body.innerHTML = imSteps(os).map(function(t, i){
+      return '<div class="im-step"><b>' + (i + 1) + '</b><span>' + t + '</span></div>';
+    }).join('');
+    var btns = document.querySelectorAll('#imtabs button');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-selected', String(btns[i].dataset.os === os));
+  }
+  function awaitDeferred(ms){
+    if (deferredPrompt) return Promise.resolve();
+    return new Promise(function(resolve){
+      var done = false;
+      var fin = function(){ if (done) return; done = true; clearTimeout(timer); resolve(); };
+      var timer = setTimeout(fin, ms);
+      deferredWaits.push(fin);
+    });
+  }
+  function flushDeferredWaits(){
+    var list = deferredWaits; deferredWaits = [];
+    list.forEach(function(f){ try { f(); } catch(e){} });
+  }
+  function imClose(){
+    var m = document.getElementById('imodal');
+    if (m) m.hidden = true;
+  }
+  function imOpen(){
+    var m = document.getElementById('imodal');
+    if (!m) return;
+    imRender(isIOS() ? 'ios' : 'android');
+    m.hidden = false;
+    var c = document.getElementById('imclose');
+    if (c) c.focus();
+  }
+  var modal = document.getElementById('imodal');
+  if (modal) modal.addEventListener('click', function(e){ if (e.target === modal) imClose(); });
+  var tabs = document.getElementById('imtabs');
+  if (tabs) tabs.addEventListener('click', function(e){
+    var x = e.target.closest ? e.target.closest('button[data-os]') : null;
+    if (x) imRender(x.dataset.os);
+  });
+  var closeBtn = document.getElementById('imclose');
+  if (closeBtn) closeBtn.addEventListener('click', imClose);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') imClose(); });
+
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; flushDeferredWaits(); });
+  window.addEventListener('appinstalled', function(){ deferredPrompt = null; flushDeferredWaits(); });
+  var installBtn = document.getElementById('installBtn');
+  if (installBtn) installBtn.addEventListener('click', function(){
+    var go = function(){
+      if (deferredPrompt){
+        deferredPrompt.prompt();
+        Promise.resolve(deferredPrompt.userChoice).catch(function(){}).then(function(){ deferredPrompt = null; });
+        return;
+      }
+      imOpen();
+    };
+    if (deferredPrompt) go(); else awaitDeferred(1200).then(go);
+  });
+
+  /* ── 자치구 찾기 + 가까운 순 ───────────────────────────────────────
+     · 검색: 이름(한글)과 로마자(slug)로 그 자리에서 걸러 낸다.
+     · 가까운순: 위치 권한을 받아 각 자치구청 좌표까지의 거리로 줄을 세우고,
+       카드마다 '약 3.2km' 배지를 붙인다. 한 번 더 누르면 원래 순서로 돌아간다. */
+  var list = document.getElementById('regions');
+  var cards = list ? Array.prototype.slice.call(list.children) : [];
+  var qEl = document.getElementById('q');
+  var boxEl = document.getElementById('searchbox');
+  var clearEl = document.getElementById('clear');
+  var emptyEl = document.getElementById('empty');
+  var emptyQ = document.getElementById('emptyq');
+  var emptyReset = document.getElementById('emptyreset');
+  var geoBtn = document.getElementById('geobtn');
+  var geomsg = document.getElementById('geomsg');
+  var OPEN_N = 4, TOTAL_N = cards.length;
+  var DEFAULT_MSG = '';
+  var homeOrder = cards.slice();
+  var geoOn = false;
+
+  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function cardOf(li){ return li.querySelector('a.card, .card'); }
+  function nameOf(li){ return li.getAttribute('data-name') || (li.querySelector('b') ? li.querySelector('b').textContent : ''); }
+
+  DEFAULT_MSG = '자치구 ' + TOTAL_N + '곳 · 지금 열린 곳 ' + OPEN_N + '곳';
+  function say(msg, warn){
+    if (!geomsg) return;
+    geomsg.textContent = msg;
+    if (warn) geomsg.classList.add('warn'); else geomsg.classList.remove('warn');
+  }
+  say(DEFAULT_MSG);
+
+  function applyFilter(){
+    var term = norm(qEl ? qEl.value : '');
+    var shown = 0, openShown = 0;
+    for (var i = 0; i < cards.length; i++){
+      var li = cards[i];
+      var hay = norm(li.getAttribute('data-name')) + ' ' + norm(li.getAttribute('data-en'));
+      var hit = !term || hay.indexOf(term) > -1;
+      li.hidden = !hit;
+      if (hit){ shown++; if (li.getAttribute('data-open') === '1') openShown++; }
+    }
+    if (boxEl) boxEl.classList.toggle('has-q', !!term);
+    if (emptyEl) emptyEl.hidden = shown > 0;
+    if (emptyQ) emptyQ.textContent = qEl ? qEl.value : '';
+    if (term){
+      say(shown ? '‘' + qEl.value.trim() + '’ 검색 결과 ' + shown + '곳' + (openShown ? ' · 열린 곳 ' + openShown + '곳' : '')
+                : '‘' + qEl.value.trim() + '’에 맞는 자치구가 없습니다', shown === 0);
+    } else if (!geoOn){
+      say(DEFAULT_MSG);
+    }
+  }
+  if (qEl){
+    qEl.addEventListener('input', applyFilter);
+    qEl.addEventListener('search', applyFilter);
+    qEl.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && qEl.value){ qEl.value = ''; applyFilter(); }
+    });
+  }
+  if (clearEl) clearEl.addEventListener('click', function(){ qEl.value = ''; applyFilter(); qEl.focus(); });
+  if (emptyReset) emptyReset.addEventListener('click', function(){ qEl.value = ''; applyFilter(); qEl.focus(); });
+
+  function haversine(a1, o1, a2, o2){
+    var R = 6371, dLat = (a2 - a1) * Math.PI / 180, dLon = (o2 - o1) * Math.PI / 180;
+    var s1 = Math.sin(dLat / 2), s2 = Math.sin(dLon / 2);
+    var h = s1 * s1 + Math.cos(a1 * Math.PI / 180) * Math.cos(a2 * Math.PI / 180) * s2 * s2;
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function distText(km){
+    return km < 1 ? '약 ' + Math.max(50, Math.round(km * 1000 / 50) * 50) + 'm' : '약 ' + km.toFixed(1) + 'km';
+  }
+  function showDist(li, km){
+    var c = cardOf(li);
+    if (!c) return;
+    var d = c.querySelector('.distb');
+    if (!d){
+      d = document.createElement('i');
+      d.className = 'distb';
+      c.appendChild(d);
+    }
+    d.textContent = distText(km);
+    d.hidden = false;
+    d.classList.toggle('near', km <= 5);
+  }
+  function hideDist(){
+    for (var i = 0; i < cards.length; i++){
+      var d = cards[i].querySelector('.distb');
+      if (d){ d.hidden = true; d.textContent = ''; d.classList.remove('near'); }
+    }
+  }
+  function restoreOrder(){
+    for (var i = 0; i < homeOrder.length; i++) list.appendChild(homeOrder[i]);
+    geoOn = false;
+    if (geoBtn) geoBtn.setAttribute('aria-pressed', 'false');
+    hideDist();
+    applyFilter();
+    say(DEFAULT_MSG + ' · 가까운 순 해제');
+  }
+  function sortByGeo(lat, lng){
+    var rows = cards.map(function(li){
+      var a = parseFloat(li.getAttribute('data-lat')), o = parseFloat(li.getAttribute('data-lng'));
+      var km = (isFinite(a) && isFinite(o)) ? haversine(lat, lng, a, o) : 1e9;
+      return { li: li, km: km };
+    });
+    rows.sort(function(x, y){ return x.km - y.km; });
+    for (var i = 0; i < rows.length; i++){
+      list.appendChild(rows[i].li);
+      if (rows[i].km < 1e8) showDist(rows[i].li, rows[i].km);
+    }
+    geoOn = true;
+    if (geoBtn) geoBtn.setAttribute('aria-pressed', 'true');
+    var near = rows.length && rows[0].km < 1e8 ? nameOf(rows[0].li) : '';
+    var nearTxt = near ? distText(rows[0].km) : '';
+    if (qEl && norm(qEl.value)) applyFilter();
+    say('내 위치에서 가까운 순서' + (near ? ' · 가장 가까운 곳 ' + near + ' ' + nearTxt : ''));
+  }
+  if (geoBtn) geoBtn.addEventListener('click', function(){
+    if (geoOn){ restoreOrder(); return; }
+    if (!navigator.geolocation){
+      say('이 브라우저에서는 위치를 쓸 수 없습니다. 자치구 이름으로 찾아 주세요.', true);
+      return;
+    }
+    geoBtn.disabled = true;
+    say('위치를 확인하는 중…');
+    navigator.geolocation.getCurrentPosition(function(pos){
+      geoBtn.disabled = false;
+      sortByGeo(pos.coords.latitude, pos.coords.longitude);
+    }, function(){
+      geoBtn.disabled = false;
+      if (geoBtn) geoBtn.setAttribute('aria-pressed', 'false');
+      say('위치를 확인할 수 없습니다. 위치 권한을 허용하면 가까운 자치구부터 볼 수 있어요.', true);
+    }, {enableHighAccuracy: false, timeout: 9000, maximumAge: 300000});
+  });
+})();
+</script>
+</body>
+</html>

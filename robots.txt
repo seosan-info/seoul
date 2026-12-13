@@ -1,0 +1,8 @@
+# https://seosan-info.github.io/seoul/  (서울 통합생활정보 허브)
+# robots.txt는 호스트 루트(https://seosan-info.github.io/robots.txt)에만 있으면
+# 하위 경로 전체에 적용됩니다. 이 파일은 같은 내용을 허브 폴더에도 남겨 둔 것입니다.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://seosan-info.github.io/seoul/sitemap.xml
