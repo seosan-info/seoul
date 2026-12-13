@@ -387,6 +387,11 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
 .im-step span b{font-weight:750;color:var(--ink)}
 .im-close{width:100%;margin-top:4px;padding:10px;border:0;border-radius:11px;background:var(--green);color:#fff;
   font:inherit;font-size:13.5px;font-weight:750;cursor:pointer}
+/* 25개 구는 5열에 딱 맞으므로, 홀수 마지막 카드 가운데 규칙을 PC에서는 끈다 (2026-12-14) */
+@media(min-width:600px){
+  .regions li:last-child:nth-child(odd){grid-column:auto;justify-content:flex-start}
+  .regions li:last-child:nth-child(odd) .card{flex:1 1 auto}
+}
 </style>
 <meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
 <meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
