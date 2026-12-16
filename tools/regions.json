@@ -3,12 +3,12 @@
   "hub": {
     "label": "서울 통합생활정보",
     "base": "https://seosan-info.github.io/seoul/",
-    "updated": "2026-12-13"
+    "updated": "2026-12-16"
   },
   "regions": [
     { "slug": "seoul-jongno",     "name": "종로구",  "en": "jongno",     "lat": 37.5735, "lng": 126.9790, "open": false, "color": "#8a6a2c" },
     { "slug": "seoul-jung",       "name": "중구",    "en": "jung",       "lat": 37.5636, "lng": 126.9976, "open": false, "color": "#a8333f" },
-    { "slug": "seoul-yongsan",    "name": "용산구",  "en": "yongsan",    "lat": 37.5324, "lng": 126.9906, "open": false, "color": "#2f6fb0" },
+    { "slug": "seoul-yongsan",    "name": "용산구",  "en": "yongsan",    "lat": 37.5324, "lng": 126.9906, "open": true,  "color": "#2f6fb0" },
     { "slug": "seoul-seongdong",  "name": "성동구",  "en": "seongdong",  "lat": 37.5633, "lng": 127.0371, "open": false, "color": "#0f8b8d" },
     { "slug": "seoul-gwangjin",   "name": "광진구",  "en": "gwangjin",   "lat": 37.5384, "lng": 127.0823, "open": false, "color": "#8a4fa8" },
     { "slug": "seoul-dongdaemun", "name": "동대문구","en": "dongdaemun", "lat": 37.5744, "lng": 127.0396, "open": false, "color": "#b0562c" },
@@ -19,17 +19,17 @@
     { "slug": "seoul-nowon",      "name": "노원구",  "en": "nowon",      "lat": 37.6542, "lng": 127.0568, "open": false, "color": "#4a6fa8" },
     { "slug": "seoul-eunpyeong",  "name": "은평구",  "en": "eunpyeong",  "lat": 37.6027, "lng": 126.9291, "open": false, "color": "#2c8a5b" },
     { "slug": "seoul-seodaemun",  "name": "서대문구","en": "seodaemun",  "lat": 37.5791, "lng": 126.9368, "open": false, "color": "#a0566f" },
-    { "slug": "seoul-mapo",       "name": "마포구",  "en": "mapo",       "lat": 37.5663, "lng": 126.9019, "open": false, "color": "#c25a6a" },
+    { "slug": "seoul-mapo",       "name": "마포구",  "en": "mapo",       "lat": 37.5663, "lng": 126.9019, "open": true,  "color": "#c25a6a" },
     { "slug": "seoul-yangcheon",  "name": "양천구",  "en": "yangcheon",  "lat": 37.5170, "lng": 126.8664, "open": false, "color": "#17789c" },
-    { "slug": "seoul-gangseo",    "name": "강서구",  "en": "gangseo",    "lat": 37.5509, "lng": 126.8495, "open": false, "color": "#2f5fa0" },
-    { "slug": "seoul-guro",       "name": "구로구",  "en": "guro",       "lat": 37.4954, "lng": 126.8874, "open": false, "color": "#4f7a22" },
-    { "slug": "seoul-geumcheon",  "name": "금천구",  "en": "geumcheon",  "lat": 37.4569, "lng": 126.8956, "open": false, "color": "#8a6a2c" },
+    { "slug": "seoul-gangseo",    "name": "강서구",  "en": "gangseo",    "lat": 37.5509, "lng": 126.8495, "open": true,  "color": "#2f5fa0" },
+    { "slug": "seoul-guro",       "name": "구로구",  "en": "guro",       "lat": 37.4954, "lng": 126.8874, "open": true,  "color": "#4f7a22" },
+    { "slug": "seoul-geumcheon",  "name": "금천구",  "en": "geumcheon",  "lat": 37.4569, "lng": 126.8956, "open": true,  "color": "#8a6a2c" },
     { "slug": "seoul-yeongdeungpo","name": "영등포구","en": "yeongdeungpo","lat": 37.5264, "lng": 126.8963, "open": false, "color": "#a8333f" },
-    { "slug": "seoul-dongjak",    "name": "동작구",  "en": "dongjak",    "lat": 37.5124, "lng": 126.9393, "open": false, "color": "#5a6fb0" },
-    { "slug": "seoul-gwanak",     "name": "관악구",  "en": "gwanak",     "lat": 37.4784, "lng": 126.9516, "open": false, "color": "#2e7d6a" },
-    { "slug": "seoul-seocho",     "name": "서초구",  "en": "seocho",     "lat": 37.4837, "lng": 127.0324, "open": true,  "color": "#2c8a5b" },
-    { "slug": "seoul-gangnam",    "name": "강남구",  "en": "gangnam",    "lat": 37.5172, "lng": 127.0473, "open": true,  "color": "#1f6b52" },
-    { "slug": "seoul-songpa",     "name": "송파구",  "en": "songpa",     "lat": 37.5145, "lng": 127.1059, "open": true,  "color": "#b9801c" },
-    { "slug": "seoul-gangdong",   "name": "강동구",  "en": "gangdong",   "lat": 37.5301, "lng": 127.1238, "open": true,  "color": "#6b4fa0" }
+    { "slug": "seoul-dongjak",    "name": "동작구",  "en": "dongjak",    "lat": 37.5124, "lng": 126.9393, "open": true,  "color": "#5a6fb0" },
+    { "slug": "seoul-gwanak",     "name": "관악구",  "en": "gwanak",     "lat": 37.4784, "lng": 126.9516, "open": true,  "color": "#2e7d6a" },
+    { "slug": "seoul-seocho",     "name": "서초구",  "en": "seocho",     "lat": 37.4837, "lng": 127.0324, "open": true,   "color": "#2c8a5b" },
+    { "slug": "seoul-gangnam",    "name": "강남구",  "en": "gangnam",    "lat": 37.5172, "lng": 127.0473, "open": true,   "color": "#1f6b52" },
+    { "slug": "seoul-songpa",     "name": "송파구",  "en": "songpa",     "lat": 37.5145, "lng": 127.1059, "open": false,  "color": "#b9801c" },
+    { "slug": "seoul-gangdong",   "name": "강동구",  "en": "gangdong",   "lat": 37.5301, "lng": 127.1238, "open": false,  "color": "#6b4fa0" }
   ]
 }
