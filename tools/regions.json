@@ -3,15 +3,15 @@
   "hub": {
     "label": "서울 통합생활정보",
     "base": "https://seosan-info.github.io/seoul/",
-    "updated": "2026-12-16"
+    "updated": "2026-12-19"
   },
   "regions": [
-    { "slug": "seoul-jongno",     "name": "종로구",  "en": "jongno",     "lat": 37.5735, "lng": 126.9790, "open": false, "color": "#8a6a2c" },
-    { "slug": "seoul-jung",       "name": "중구",    "en": "jung",       "lat": 37.5636, "lng": 126.9976, "open": false, "color": "#a8333f" },
+    { "slug": "seoul-jongno",     "name": "종로구",  "en": "jongno",     "lat": 37.5735, "lng": 126.9790, "open": true , "color": "#8a6a2c" },
+    { "slug": "seoul-junggu",     "name": "중구",    "en": "jung",       "lat": 37.5636, "lng": 126.9976, "open": true,  "color": "#a8333f" },
     { "slug": "seoul-yongsan",    "name": "용산구",  "en": "yongsan",    "lat": 37.5324, "lng": 126.9906, "open": true,  "color": "#2f6fb0" },
-    { "slug": "seoul-seongdong",  "name": "성동구",  "en": "seongdong",  "lat": 37.5633, "lng": 127.0371, "open": false, "color": "#0f8b8d" },
-    { "slug": "seoul-gwangjin",   "name": "광진구",  "en": "gwangjin",   "lat": 37.5384, "lng": 127.0823, "open": false, "color": "#8a4fa8" },
-    { "slug": "seoul-dongdaemun", "name": "동대문구","en": "dongdaemun", "lat": 37.5744, "lng": 127.0396, "open": false, "color": "#b0562c" },
+    { "slug": "seoul-seongdong",  "name": "성동구",  "en": "seongdong",  "lat": 37.5633, "lng": 127.0371, "open": true , "color": "#0f8b8d" },
+    { "slug": "seoul-gwangjin",   "name": "광진구",  "en": "gwangjin",   "lat": 37.5384, "lng": 127.0823, "open": true , "color": "#8a4fa8" },
+    { "slug": "seoul-dongdaemun", "name": "동대문구","en": "dongdaemun", "lat": 37.5744, "lng": 127.0396, "open": true , "color": "#b0562c" },
     { "slug": "seoul-jungnang",   "name": "중랑구",  "en": "jungnang",   "lat": 37.6063, "lng": 127.0927, "open": false, "color": "#3c7a58" },
     { "slug": "seoul-seongbuk",   "name": "성북구",  "en": "seongbuk",   "lat": 37.5894, "lng": 127.0167, "open": false, "color": "#7a4b8f" },
     { "slug": "seoul-gangbuk",    "name": "강북구",  "en": "gangbuk",    "lat": 37.6396, "lng": 127.0257, "open": false, "color": "#6f7a24" },
